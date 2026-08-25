@@ -1,10 +1,9 @@
-"""Use the trained model on a game you make up."""
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 
-# Train the model (same 6 steps as simple.py)
 df = pd.read_csv("data/processed/chess_clean.csv")
 features = ["rating_diff", "avg_rating", "is_gambit", "base_minutes"]
 X_train, _, y_train, _ = train_test_split(df[features], df["y"],
@@ -12,12 +11,10 @@ X_train, _, y_train, _ = train_test_split(df[features], df["y"],
 scaler = StandardScaler()
 model = LogisticRegression(C=1.0).fit(scaler.fit_transform(X_train), y_train)
 
-# --- change these numbers and run the file again ---
-white_rating  = 1600
-black_rating  = 1450
+white_rating  = 1700
+black_rating  = 2450
 minutes       = 10
-gambit        = 0        # 1 if White plays a gambit
-# ---------------------------------------------------
+gambit        = 1        # 1 if White plays a gambit
 
 game = pd.DataFrame([[white_rating - black_rating,
                       (white_rating + black_rating) / 2,
